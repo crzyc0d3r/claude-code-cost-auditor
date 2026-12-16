@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="772" height="958" viewBox="0 0 772 958" role="img" aria-labelledby="title description">
+  <title id="title">Claude Code cost audit · Architecture and data flow</title>
+  <desc id="description">SessionConfig model, turns, MCP servers, memory files, thinking effort → session.simulate stateless agent loop, cache write/read, compaction. session.simulate stateless agent loop, cache write/read, compaction → Per-turn ledgers fresh / cache_write / cache_read / output. Per-turn ledgers fresh / cache_write / cache_read / output → attribution.attribute tokens + dollars per category. attribution.attribute tokens + dollars per category → report renderers tables, callouts, Mermaid sankey. attribution.attribute tokens + dollars per category → recommendations engine re-simulates each fix. recommendations engine re-simulates each fix → managed-settings.json. claude.json / .mcp.json / CLAUDE.md / settings.json → audit.audit_paths. audit.audit_paths → Ranked findings est. tokens per turn. Ranked findings est. tokens per turn → report renderers tables, callouts, Mermaid sankey.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="770" height="956" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="348" height="660.99" rx="17"/>
+    <rect class="panel" x="364" y="199.99" width="348" height="457.5" rx="17"/>
+    <g class="gray"><path d="M182.36,192.29 C182.42,202.74 182.49,213.73 182.55,224.51" class="edge-bg"/><path d="M182.36,192.29 C182.42,202.74 182.49,213.73 182.55,224.51" class="edge"/><polygon class="arrow" points="186.16,224.26 182.61,234.58 178.95,224.3"/></g>
+    <g class="gray"><path d="M184.57,361.22 C184.83,371.27 185.1,381.71 185.37,391.82" class="edge-bg"/><path d="M184.57,361.22 C184.83,371.27 185.1,381.71 185.37,391.82" class="edge"/><polygon class="arrow" points="188.96,391.48 185.63,401.87 181.76,391.67"/></g>
+    <g class="gray"><path d="M187.69,505.36 C187.82,515.07 187.97,525.39 188.11,535.49" class="edge-bg"/><path d="M187.69,505.36 C187.82,515.07 187.97,525.39 188.11,535.49" class="edge"/><polygon class="arrow" points="191.71,535.25 188.25,545.6 184.51,535.35"/></g>
+    <g class="gray"><path d="M302.91,649.36 C331.91,661.8 363.25,675.25 392.86,687.95" class="edge-bg"/><path d="M302.91,649.36 C331.91,661.8 363.25,675.25 392.86,687.95" class="edge"/><polygon class="arrow" points="394.22,684.61 402.26,691.98 391.38,691.24"/></g>
+    <g class="gray"><path d="M189,649.36 C189,662.79 189,677.4 189,690.98" class="edge-bg"/><path d="M189,649.36 C189,662.79 189,677.4 189,690.98" class="edge"/><polygon class="arrow" points="192.61,690.97 189,701.27 185.4,690.97"/></g>
+    <g class="gray"><path d="M189,781.76 C189,794.96 189,809.99 189,823.89" class="edge-bg"/><path d="M189,781.76 C189,794.96 189,809.99 189,823.89" class="edge"/><polygon class="arrow" points="192.61,823.62 189,833.92 185.4,823.62"/></g>
+    <g class="gray"><path d="M536.06,338.15 C534.98,358.9 533.62,384.95 532.47,407.15" class="edge-bg"/><path d="M536.06,338.15 C534.98,358.9 533.62,384.95 532.47,407.15" class="edge"/><polygon class="arrow" points="536.08,407.05 531.95,417.15 528.88,406.67"/></g>
+    <g class="gray"><path d="M528.12,489.79 C527.16,506.84 525.97,527.97 524.9,547.06" class="edge-bg"/><path d="M528.12,489.79 C527.16,506.84 525.97,527.97 524.9,547.06" class="edge"/><polygon class="arrow" points="528.5,547.15 524.32,557.23 521.3,546.74"/></g>
+    <g class="gray"><path d="M521.47,637.8 C521.29,650.62 521.09,665.35 520.89,679.63" class="edge-bg"/><path d="M521.47,637.8 C521.29,650.62 521.09,665.35 520.89,679.63" class="edge"/><polygon class="arrow" points="524.49,679.49 520.74,689.74 517.28,679.39"/></g>
+    <rect fill="var(--cluster)" x="122" y="12" width="120" height="34" rx="8"/><text x="182" y="34.6" class="head">Simulation</text>
+    <rect fill="var(--cluster)" x="475.5" y="203.99" width="125" height="34" rx="8"/><text x="538" y="226.59" class="head">Static audit</text>
+    <g class="ink"><rect class="node" x="28.5" y="69.99" width="307" height="122" rx="14"/><circle class="well" cx="59.5" cy="130.99" r="20"/><use xlink:href="#i-file" transform="translate(46.3,117.79) scale(.55)"/><text x="203" y="102.49" class="main">SessionConfig</text><text x="203" y="125.49" class="sub">model, turns, MCP servers,</text><text x="203" y="148.49" class="sub">memory files, thinking</text><text x="203" y="171.49" class="sub">effort</text></g>
+    <g class="green"><rect class="node" x="56" y="238.99" width="254" height="122" rx="14"/><circle class="well" cx="87" cy="299.99" r="20"/><use xlink:href="#i-db" transform="translate(73.8,286.79) scale(.55)"/><text x="204" y="271.49" class="main">session.simulate</text><text x="204" y="294.49" class="sub">stateless agent loop,</text><text x="204" y="317.49" class="sub">cache write/read,</text><text x="204" y="340.49" class="sub">compaction</text></g>
+    <g class="green"><rect class="node" x="61" y="405.99" width="252" height="99" rx="14"/><circle class="well" cx="92" cy="455.49" r="20"/><use xlink:href="#i-pen" transform="translate(78.8,442.29) scale(.55)"/><text x="208" y="438.49" class="main">Per-turn ledgers</text><text x="208" y="461.49" class="sub">fresh / cache_write /</text><text x="208" y="484.49" class="sub">cache_read / output</text></g>
+    <g class="green"><rect class="node" x="64" y="549.99" width="250" height="99" rx="14"/><circle class="well" cx="95" cy="599.49" r="20"/><use xlink:href="#i-grid" transform="translate(81.8,586.29) scale(.55)"/><text x="210" y="582.49" class="main">attribution.attribute</text><text x="210" y="605.49" class="sub">tokens + dollars per</text><text x="210" y="628.49" class="sub">category</text></g>
+    <g class="green"><rect class="node" x="373.5" y="693.99" width="293" height="99" rx="14"/><circle class="well" cx="404.5" cy="743.49" r="20"/><use xlink:href="#i-bars" transform="translate(391.3,730.29) scale(.55)"/><text x="541" y="726.49" class="main">report renderers</text><text x="541" y="749.49" class="sub">tables, callouts, Mermaid</text><text x="541" y="772.49" class="sub">sankey</text></g>
+    <g class="violet"><rect class="node" x="40" y="705.49" width="298" height="76" rx="14"/><circle class="well" cx="71" cy="743.49" r="20"/><use xlink:href="#i-loop" transform="translate(57.8,730.29) scale(.55)"/><text x="210" y="737.99" class="main">recommendations engine</text><text x="210" y="760.99" class="sub">re-simulates each fix</text></g>
+    <g class="blue"><rect class="node" x="52" y="837.99" width="274" height="68" rx="14"/><circle class="well" cx="83" cy="871.99" r="20"/><use xlink:href="#i-file" transform="translate(69.8,858.79) scale(.55)"/><text x="210" y="877.99" class="main">managed-settings.json</text></g>
+    <g class="ink"><rect class="node" x="384" y="261.99" width="308" height="76" rx="14"/><circle class="well" cx="415" cy="299.99" r="20"/><use xlink:href="#i-file" transform="translate(401.8,286.79) scale(.55)"/><text x="559" y="294.49" class="main">claude.json / .mcp.json /</text><text x="559" y="317.49" class="sub">CLAUDE.md / settings.json</text></g>
+    <g class="blue"><rect class="node" x="417" y="421.49" width="226" height="68" rx="14"/><circle class="well" cx="448" cy="455.49" r="20"/><use xlink:href="#i-stack" transform="translate(434.8,442.29) scale(.55)"/><text x="551" y="461.49" class="main">audit.audit_paths</text></g>
+    <g class="green"><rect class="node" x="399.5" y="561.49" width="245" height="76" rx="14"/><circle class="well" cx="430.5" cy="599.49" r="20"/><use xlink:href="#i-rank" transform="translate(417.3,586.29) scale(.55)"/><text x="543" y="593.99" class="main">Ranked findings</text><text x="543" y="616.99" class="sub">est. tokens per turn</text></g>
+  </g>
+</svg>
